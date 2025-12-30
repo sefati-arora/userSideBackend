@@ -1,0 +1,58 @@
+module.exports=(Sequelize,sequelize,DataTypes)=>
+{
+    return sequelize.define(
+        "transactionTable",
+        {
+            ...require('./core')(Sequelize,DataTypes),
+            userId:
+            {
+                type:Sequelize.UUID,
+                allowNull:true,
+                references:
+                {
+                    model:"userTable",
+                    key:"id"
+                },
+                onUpdate:"CASCADE",
+                onDelete:"CASCADE"
+            },
+            bookingId:
+            {
+                type:Sequelize.UUID,
+                allowNull:true,
+                references:
+                {
+                    model:"bookingTable",
+                    key:"id"
+                },
+                onUpdate:"CASCADE",
+                onDelete:"CASCADE"
+            },
+            currency:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            Amount:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            paymentStatus:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0
+            },
+            paymentMethod:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0  // 0 for COD and 1 for online
+            }
+        },
+        {
+            tableName:"transactionTable"
+        }
+    )
+}

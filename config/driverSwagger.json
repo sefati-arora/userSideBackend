@@ -1,0 +1,159 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "project name",
+    "description": "project description",
+    "version": "1.0"
+  },
+  "produces": ["application/json"],
+  "basePath": "/",
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "authorization",
+      "in": "header"
+    }
+  },
+  "paths": {
+    "/api/vehicleDetail": {
+      "post": {
+        "x-swagger-router-controller": "middleware-name1",
+        "operationId": "api-vehicleDetail-post",
+        "tags": ["Application User"],
+        "description": "",
+        "parameters": [
+          {
+            "name": "vehicleBrand",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "VEHICLE BRAND",
+            "value": "VEHICLE BRAND"
+          },
+          {
+            "name": "vehicleModel",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "VEHICLE MODEL",
+            "value": "VEHICLE MODEL"
+          },
+          {
+            "name": "vehicleNumber",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "VEHICLE NUMBER",
+            "value": "vehicle number"
+          },
+          {
+            "name": "vehicleYear",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "VEHICLE YEAR",
+            "value": "VEHICLE YEAR"
+          },
+          {
+            "name": "vehicleColor",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "description": "VEHICLE COLOR",
+            "value": "Vehicle color"
+          },
+          {
+            "name": "RegistrationDoc",
+            "in": "formData",
+            "description": "Upload images",
+            "required": false,
+            "type": "file",
+            "format": "binary",
+            "maxLength": 5242880,
+            "allowedMimeTypes": ["image/jpeg", "image/png"]
+          },
+          {
+            "name": "DrivingLicence",
+            "in": "formData",
+            "description": "Upload images",
+            "required": false,
+            "type": "file",
+            "format": "binary",
+            "maxLength": 5242880,
+            "allowedMimeTypes": ["image/jpeg", "image/png"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "VEHICLE DETAILS:"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/rideCount":{
+        "post":{
+              "x-swagger-router-controller": "middleware-name1",
+        "operationId": "api-rideCount-post",
+        "tags": ["Application User"],
+        "description": "",
+        "parameters": [
+            {
+               "name":"driverId",
+               "in":"formData",
+               "type":"string",
+               "required":true,
+               "description":"DRIVER ID",
+               "value":"driverId"
+            }
+        ],
+         "responses": {
+          "200": {
+            "description": "DRIVER RIDE DETAILS:"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+        }
+    },
+    "/api/updateDriverStatus":
+    {  
+        "post":{
+           "post":{
+              "x-swagger-router-controller": "middleware-name1",
+        "operationId": "api-rideCount-post",
+        "tags": ["Application User"],
+        "description": "",
+        "parameters":[
+          {
+               "name":"driverId",
+               "in":"formData",
+               "type":"string",
+               "required":true,
+               "description":"DRIVER ID",
+               "value":"driverId"
+            }
+        ],
+          "responses": {
+          "200": {
+            "description": "DRIVER STATUS UPDATE DETAILS:"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+        }
+      }
+    },
+    "definitions": {}
+  }
+}

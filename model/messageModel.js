@@ -1,0 +1,66 @@
+module.exports=(Sequelize,sequelize,DataTypes)=>
+{
+    return sequelize.define(
+        "message",
+        {
+            ...require('./core')(Sequelize,DataTypes),
+           senderId:
+            {
+                type:Sequelize.UUID,
+                allowNull:true,
+                references:
+                {
+                    model:"userTable",
+                    key:"id"
+                },
+                onUpdate:"CASCADE",
+                onDelete:"CASCADE"
+            },
+            receiverId:
+            {
+                type:Sequelize.UUID,
+                allowNull:true,
+                references:
+                {
+                    model:"userTable",
+                    key:"id"
+                },
+                onUpdate:"CASCADE",
+                onDelete:"CASCADE"
+            },
+            isRead:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0   //0 for not read and 1 for read
+            },
+            message:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true,
+                defaultValue:null
+            },
+            messageType:
+            {
+                 type:DataTypes.STRING(225),
+                allowNull:true,
+                defaultValue:null
+            },
+            deletedBy:
+            {
+                type:Sequelize.UUID,
+                allowNull:true,
+                references:
+                {
+                    model:"userTable",
+                    key:"id"
+                },
+                onUpdate:"CASCADE",
+                onDelete:"CASCADE"
+            }
+        },
+        {
+            tableName:"message"
+        }
+    )
+}

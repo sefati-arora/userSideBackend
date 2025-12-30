@@ -1,0 +1,138 @@
+module.exports=(Sequelize,sequelize,DataTypes)=>
+{
+    return sequelize.define(
+        "userTable",
+        {
+            ...require('./core')(Sequelize,DataTypes),
+            firstName:
+            {
+                type:DataTypes.STRING(100),
+                allowNull:true
+            },
+            lastName:
+            {
+                type:DataTypes.STRING(100),
+                allowNull:true
+            },
+            email:
+            {
+                type:DataTypes.STRING(150),
+                allowNull:true
+            },
+            phoneNumber:
+            {
+                type:DataTypes.STRING(100),
+                allowNull:true
+            },
+            countryCode:
+            {
+                type:DataTypes.STRING(100),
+                allowNull:true
+            },
+            role:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:false,
+                defaultValue:0   //1 for user  2 for driver
+            },
+            Bio:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            profileImage:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+             otp:
+          {
+               type:DataTypes.STRING,
+              allowNull:true,
+              defaultValue:null,
+          },
+          otpVerified:
+          {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0   //0 for not verified and 1 for verified
+          },
+          socialKey:
+          {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0   // 0 for google 1 for facebook 2 for MAC
+          },
+          language:
+          {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0    //0 for english 1 for french  2 for Arabic
+          },
+          isOnline:
+          {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0  //0 for online and 1 for offline
+          },
+          isOrderAssign:
+          {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0    //0 for not assign and 1 for assign
+          },
+           wallet:
+          {
+            type:DataTypes.DOUBLE,
+            allowNull:true,
+            defaultValue:0  //0 for online and 1 for offline
+          },
+          status:
+          {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0   //0 means driver start 1 means driver on the way and 2 means driver reached 
+          },
+          deviceToken:
+          {
+            type:DataTypes.STRING(225),
+            allowNull:true,
+            defaultValue:null
+          },
+          isNotify:
+          {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0  //0 for Offline and 1 for Online
+          },
+          location:
+        {
+         type:DataTypes.STRING(225),
+         allowNull:true
+        },
+        latitude:
+        {
+         type:DataTypes.STRING(225),
+         allowNull:true
+        },
+        longitude:
+        {
+           type:DataTypes.STRING(225),
+           allowNull:true
+        },
+        customerId:
+        {
+          type:DataTypes.STRING(225),
+          allowNull:true
+        },
+        password:
+        {
+          type:DataTypes.STRING(225),
+          allowNull:true
+        }
+        },
+        {
+            tableName:"userTable"
+        }
+    )
+}

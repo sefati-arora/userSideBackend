@@ -1,0 +1,59 @@
+module.exports=(Sequelize,sequelize,DataTypes)=>
+{
+   return sequelize.define(
+    "reviewTable",
+    {
+        ...require('./core')(Sequelize,DataTypes),
+        userId:
+        {
+            type:Sequelize.UUID,
+            allowNull:true,
+            references:
+            {
+                model:"userTable",
+                key:"id"
+            },
+            onUpdate:"CASCADE",
+            onDelete:"CASCADE"
+        },
+        BookingId:
+        {
+            type:Sequelize.UUID,
+            allowNull:true,
+            references:
+            {
+                model:"bookingTable",
+                key:"id"
+            },
+            onDelete:"CASCADE",
+            onUpdate:"CASCADE"
+        },
+        DriverId:
+        {
+            type:Sequelize.UUID,
+            allowNull:true,
+            references:
+            {
+                model:"userTable",
+                key:"id"
+            },
+            onUpdate:"CASCADE",
+            onDelete:"CASCADE"
+        },
+        message:
+        {
+            type:DataTypes.TEXT("long"),
+            allowNull:true
+        },
+        rating:
+        {
+            type:DataTypes.INTEGER,
+            allowNull:true,
+            defaultValue:0  //0 star 1 for 1 star...
+        }
+    },
+    {
+        tableName:"reviewTable"
+    }
+   )
+}

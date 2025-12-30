@@ -1,0 +1,853 @@
+{
+     "swagger": "2.0",
+    "info": {
+        "title": "project name",
+        "description": "project description",
+        "version": "1.0"
+    },
+    "produces": [
+        "application/json"
+    ],
+    "basePath": "/",
+    "securityDefinitions": {
+        "Bearer": {
+            "type": "apiKey",
+            "name": "authorization",
+            "in": "header"
+        }
+    },
+       "paths": {
+        "/api/login": {
+            "post": {
+                "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-login-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+                "parameters": [
+                     {
+                        "name": "phoneNumber",
+                        "in": "formData",
+                        "description": "ENTER YOUR PHONE NUMBER",
+                        "required": true,
+                        "type": "string",
+                        "value": "PHONE NUMBER"
+                    },
+                    {
+                        "name": "countryCode",
+                        "in": "formData",
+                        "description": "ENTER COUNTRY CODE",
+                        "required": true,
+                        "type": "string",
+                        "value": "COUNTRY CODE"
+                    }
+                ],
+                 "responses": {
+                    "200": {
+                        "description": "ADMIN LOGIN SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/createProfile":
+        {
+          "post":{
+             "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-createProfile-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+                "parameters": [
+                    {
+                        "name":"firstName",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ENTER YOUR NAME",
+                        "required":true,
+                        "value":"NAME"
+                    },
+                    {
+                        "name":"lastName",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ENTER YOUR NAME",
+                        "required":true,
+                        "value":"LAST NAME"
+                    },
+                    {
+                        "name":"email",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ENTER YOUR EMAIL",
+                        "required":true,
+                        "value":"EMAIL"
+                    },
+                    {
+                        "name":"role",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ROLE",
+                        "required":true,
+                        "value":"ROLE"
+                    },
+                    {
+                        "name":"deviceToken",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"DEVICE TOKEN",
+                        "required":true,
+                        "value":"Device token"
+                    },
+                    {
+                        "name": "profile",
+                        "in": "formData",
+                        "description": "Upload images",
+                        "required": false,
+                        "type": "file",
+                        "format": "binary",
+                        "maxLength": 5242880,
+                        "allowedMimeTypes": [
+                            "image/jpeg",
+                            "image/png"
+                        ]
+                    }
+                ],
+                 "responses": {
+                    "200": {
+                        "description": "PROFILE CREATED SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+          }
+        },
+        "/api/editProfile":{
+          "post":{
+              "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-editProfile-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+            "parameters":[
+                {
+                   "name":"userId",
+                   "type":"formData",
+                   "in":"string",
+                   "description":"ENTER USERID",
+                   "required":true,
+                   "value":"userId"
+                },
+                 {
+                        "name":"firstName",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ENTER YOUR NAME",
+                        "required":true,
+                        "value":"NAME"
+                    },
+                    {
+                        "name":"lastName",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ENTER YOUR NAME",
+                        "required":true,
+                        "value":"LAST NAME"
+                    },
+                    {
+                        "name":"email",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ENTER YOUR EMAIL",
+                        "required":true,
+                        "value":"EMAIL"
+                    },
+                    {
+                        "name":"role",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"ROLE",
+                        "required":true,
+                        "value":"ROLE"
+                    },
+                    {
+                        "name":"deviceToken",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"DEVICE TOKEN",
+                        "required":true,
+                        "value":"Device token"
+                    },
+                    {
+                        "name": "profile",
+                        "in": "formData",
+                        "description": "Upload images",
+                        "required": false,
+                        "type": "file",
+                        "format": "binary",
+                        "maxLength": 5242880,
+                        "allowedMimeTypes": [
+                            "image/jpeg",
+                            "image/png"
+                        ]
+                    }
+            ],
+             "responses": {
+                    "200": {
+                        "description": "PROFILE EDITED SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+          }
+        },
+        "/api/logOut":{
+          "post":{
+                "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-logOut-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                {
+                    "name":"userId",
+                    "type":"string",
+                    "in":"formData",
+                    "description":"USER",
+                    "required":true,
+                    "value":"USER ID"
+                },
+                {
+                        "name":"deviceToken",
+                        "type":"string",
+                        "in":"formData",
+                        "description":"DEVICE TOKEN",
+                        "required":true,
+                        "value":"Device token"
+                    }
+            ],
+             "responses": {
+                    "200": {
+                        "description": "PROFILE EDITED SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+          }
+        },
+        "/api/clearNotification":{
+             "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-clearNotification-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                    {
+                      "name":"notificationId",
+                      "type":"string",
+                      "in":"formData",
+                      "required":true,
+                      "value":"NOTIFICATION ID",
+                      "description":"NOTFICATIONS"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "PROFILE EDITED SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+             }
+        },
+        "/api/blockUser":{
+            "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-blockUser-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                    { 
+                       "name":"blockedBy",
+                         "type":"string",
+                      "in":"formData",
+                      "required":true,
+                      "value":"BLOCKED BY:",
+                      "description":"BLOCK BY:"
+                    },
+                    {
+                        "name":"blockedTo",
+                          "type":"string",
+                      "in":"formData",
+                      "required":true,
+                      "value":"blocked to",
+                      "description":"BLOCK TO"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "BLOCKED USER SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/reportCreate":{
+            "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-reportCreate-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                   { 
+                       "name":"reportFrom",
+                         "type":"string",
+                      "in":"formData",
+                      "required":true,
+                      "value":"reportFrom:",
+                      "description":"reportFrom:"
+                    },
+                    {
+                        "name":"reportTo",
+                          "type":"string",
+                      "in":"formData",
+                      "required":true,
+                      "value":"reportTo",
+                      "description":"reportTo"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "REPORT SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/bookingCreation":{
+            "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-bookingCreation-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                    {
+                      "name":"pickUpLocation",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"pickUpLocation",
+                      "value":"pickUpLocation",
+                      "required":true
+                    },
+                     {
+                      "name":"pickUpLatitude",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"pickUpLatitude",
+                      "value":"pickUpLatitude",
+                      "required":true
+                    },
+                     {
+                      "name":"pickUpLongitude",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"pickUpLongitude",
+                      "value":"pickUpLongitude",
+                      "required":true
+                    },
+                     {
+                      "name":"dropLocation",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"dropLocation",
+                      "value":"dropLocation",
+                      "required":true
+                    },
+                     {
+                      "name":"dropLatitude",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"dropLatitude",
+                      "value":"dropLatitude",
+                      "required":true
+                    },
+                     {
+                      "name":"dropLongitude",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"dropLongitude",
+                      "value":"dropLongitude",
+                      "required":true
+                    },
+                     {
+                      "name":"select",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"select",
+                      "value":"select",
+                      "required":true
+                    },
+                     {
+                      "name":"passenger",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"passenger",
+                      "value":"passenger",
+                      "required":true
+                    },
+                     {
+                      "name":"driverId",
+                      "in":"formData",
+                      "type":"string",
+                      "description":"driverId",
+                      "value":"driverId",
+                      "required":true
+                    }
+                ],
+                   "responses": {
+                    "200": {
+                        "description": "BOOKING CREATION SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/bookingList":{
+            "get":{
+                "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-bookingList-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                    {
+
+                    }
+                ],
+                 "responses": {
+                    "200": {
+                        "description": "BOOKING LIST SUCCESSFULLY!"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/bookingDetails":{
+            "post":{
+                "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-bookingDetails-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                    {
+                        "name":"bookingId",
+                        "type":"string",
+                        "in":"formData",
+                        "required":true,
+                        "description":"BOOKING ID",
+                        "value":"booking id"
+                    }
+            ],
+             "responses": {
+                    "200": {
+                        "description": "BOOKING DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/bookingAssign":{
+              "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-bookingAssign-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                     {
+                    "name":"userId",
+                    "type":"string",
+                    "in":"formData",
+                    "description":"LOGOUT",
+                    "required":"USER ID",
+                    "value":"USER ID"
+                },
+                    {
+                        "name":"bookingId",
+                        "type":"string",
+                        "in":"formData",
+                        "required":true,
+                        "description":"BOOKING ID",
+                        "value":"booking id"
+                    }
+                ],
+                  "responses": {
+                    "200": {
+                        "description": "BOOKING DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+              }
+        },
+        "/api/review":{
+           "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-review-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "", 
+                "parameters":[
+                    {
+                    "name":"userId",
+                    "type":"string",
+                    "in":"formData",
+                    "description":"USER",
+                    "required":true,
+                    "value":"USER ID"
+                },
+                    {
+                        "name":"bookingId",
+                        "type":"string",
+                        "in":"formData",
+                        "required":true,
+                        "description":"BOOKING ID",
+                        "value":"booking id"
+                    },
+                    {
+                    "name":"driverId",
+                    "type":"string",
+                    "in":"formData",
+                    "description":"DRIVER",
+                    "required":true,
+                    "value":"DRIVER ID"
+                },
+                {
+                    "name":"message",
+                    "type":"string",
+                    "in":"formData",
+                    "description":"message",
+                    "required":true,
+                    "value":"message"
+                },
+                 {
+                    "name":"rating",
+                    "type":"number",
+                    "in":"formData",
+                    "description":"rating",
+                    "required":true,
+                    "value":"rating"
+                }
+                ],
+                 "responses": {
+                    "200": {
+                        "description": "REVIEW DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+           }
+        },
+        "/api/countRating":{
+            "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-countRating-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+                "parameters":[{
+                        "name":"driverId",
+                    "type":"string",
+                    "in":"formData",
+                    "description":"DRIVER",
+                    "required":true,
+                    "value":"DRIVER ID"
+                }] ,
+                   "responses": {
+                    "200": {
+                        "description": "COUNTING DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/paymentCash":{
+           "post":{
+               "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-countRating-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+                "parameters":[
+                    {
+                        "name":"userId",
+                        "in":"formData",
+                        "type":"string",
+                        "required":true,
+                        "description":"USER ID",
+                        "value":"user id"
+                    },
+                     {
+                        "name":"bookingId",
+                        "in":"formData",
+                        "type":"string",
+                        "required":true,
+                        "description":"booking id",
+                        "value":"booking id"
+                    },
+                     {
+                        "name":"currency",
+                        "in":"formData",
+                        "type":"string",
+                        "required":true,
+                        "description":"currency",
+                        "value":"currency"
+                    },
+                     {
+                        "name":"Amount",
+                        "in":"formData",
+                        "type":"",
+                        "required":true,
+                        "description":"AMOUNT",
+                        "value":"...AMOUNT"
+                    }
+                ],
+                  "responses": {
+                    "200": {
+                        "description": "COD DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+           }
+        },
+        "/api/createstripe":{
+               "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-createstripe-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+                "parameters":[
+                    {
+
+                    }
+                ],
+                  "responses": {
+                    "200": {
+                        "description": "CREATE STRIPE DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+               }
+        },
+        "/api/createCard":{
+          "post":{
+              "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-createCard-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+            "parameters":[
+                {
+                     "name":"customerId",
+                     "in":"formData",
+                     "type":"string",
+                     "required":true,
+                     "description":"customer_id",
+                     "value":"custmor id"
+                },
+                 {
+                     "name":"cardToken",
+                     "in":"formData",
+                     "type":"string",
+                     "required":true,
+                     "description":"card token",
+                     "value":"card token"
+                }
+            ],
+             "responses": {
+                    "200": {
+                        "description": "CARD DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+          }
+        },
+        "/api/getToken":{
+           "post":{
+            "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-getToken-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+            "parameters":[
+                {
+
+                }
+            ],
+             "responses": {
+                    "200": {
+                        "description": "CARD DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+           }
+        },
+        "/api/cardList":{
+            "post":{
+                 "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-cardList-get",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+                "parameters":[
+                    {
+
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "CARD DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/api/createPayment":{
+          "post":{
+              "x-swagger-router-controller": "middleware-name1",
+                "operationId": "api-createPayment-post",
+                "tags": [
+                    "Application User"
+                ],
+                "description": "",
+            "parameters":[
+                {
+                  "name":"amount",
+                  "in":"formData",
+                  "type":"string",
+                  "required":true,
+                  "description":"AMOUNT",
+                  "value":"AMOUNT"
+                },
+                 {
+                  "name":"cardId",
+                  "in":"formData",
+                  "type":"string",
+                  "required":true,
+                  "description":"cardId",
+                  "value":"cardId"
+                },
+                 {
+                  "name":"bookingId",
+                  "in":"formData",
+                  "type":"string",
+                  "required":true,
+                  "description":"booking Id",
+                  "value":"bookingId"
+                }
+            ],
+              "responses": {
+                    "200": {
+                        "description": "PAYMENT DETAILS:"
+                    }
+                },
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+          }
+        },
+         "definitions": {}
+    }
+}
